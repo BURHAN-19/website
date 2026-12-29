@@ -1,6 +1,6 @@
-/**
+﻿/**
  * The Ambassadors of Knowledge - Main JavaScript
- * Domain: https://aok.site.je
+ * Domain: https://aokschool.online
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -182,7 +182,7 @@ function initContactForm() {
                      `*Phone:* ${data.phone}\n` +
                      `*Grade:* ${data.grade}\n` +
                      `*Message/Questions:* ${data.message}\n\n` +
-                     `Sent from website: https://aok.site.je`;
+                     `Sent from website: https://aokschool.online`;
 
       const waUrl = `https://wa.me/923475409209?text=${encodeURIComponent(waText)}`;
       window.open(waUrl, '_blank');

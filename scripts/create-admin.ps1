@@ -43,7 +43,7 @@ $usersPath = Join-Path $dataDir "users.json"
 Write-Host "`n=== The Ambassadors of Knowledge - Admin Account Setup ===" -ForegroundColor Cyan
 
 if (-not $Username) { $Username = (Read-Host "Admin username (e.g. principal)").Trim() }
-if (-not $Email)    { $Email    = (Read-Host "Admin email (e.g. principal@aok.site.je)").Trim() }
+if (-not $Email)    { $Email    = (Read-Host "Admin email (e.g. principal@aokschool.online)").Trim() }
 if (-not $Name)     { $Name     = (Read-Host "Full display name").Trim() }
 
 $Username = $Username.ToLower()

@@ -1,10 +1,10 @@
-# The Ambassadors of Knowledge - Official Website
+﻿# The Ambassadors of Knowledge - Official Website
 
 > **School Motto:** *"Your Bright Future Starts Here"*  
 > **Location:** Dhok Badam Satramile, Bhara Kahu, Islamabad, Pakistan  
 > **Phone:** 03475409209  
 > **Email:** shahzadalishahjaffri@gmail.com  
-> **Target Domain:** [https://aok.site.je](https://aok.site.je)
+> **Target Domain:** [https://aokschool.online](https://aokschool.online)
 
 ---
 
@@ -141,7 +141,7 @@ git push -u origin main
 
 ---
 
-## ▲ Deploy on Vercel & Map `aok.site.je`
+## ▲ Deploy on Vercel & Map `aokschool.online`
 
 1. Go to [Vercel](https://vercel.com/) and sign in with your GitHub account.
 2. Click **"Add New"** > **"Project"**.
@@ -150,7 +150,7 @@ git push -u origin main
 5. Click **"Deploy"**.
 6. Once deployed:
    - Go to your Project **Settings** > **Domains**.
-   - Enter `aok.site.je` and click **Add**.
+   - Enter `aokschool.online` and click **Add**.
    - Vercel will provide the DNS records (CNAME or A record) to enter in your domain registrar's DNS panel.
 
 ---
@@ -158,7 +158,7 @@ git push -u origin main
 ## 🔍 Google Search Console Verification
 
 1. Go to [Google Search Console](https://search.google.com/search-console).
-2. Choose **URL prefix** and enter `https://aok.site.je`.
+2. Choose **URL prefix** and enter `https://aokschool.online`.
 3. Under the **HTML tag** verification method, copy the `content` code provided by Google (e.g. `content="abc123xyz..."`).
 4. In each HTML file (`index.html`, `about.html`, `academics.html`, `fees.html`, `contact.html`), replace:
    ```html
@@ -169,14 +169,14 @@ git push -u origin main
    <meta name="google-site-verification" content="abc123xyz...">
    ```
 5. Commit and push the change, then click **Verify** in Search Console.
-6. Submit your sitemap URL: `https://aok.site.je/sitemap.xml`.
+6. Submit your sitemap URL: `https://aokschool.online/sitemap.xml`.
 
 ---
 
 ## 📊 Google Analytics 4 (GA4) Setup
 
 1. Create a Google Analytics 4 property at [analytics.google.com](https://analytics.google.com).
-2. Create a Web Stream for `https://aok.site.je` to get your **Measurement ID** (e.g. `G-1234567890`).
+2. Create a Web Stream for `https://aokschool.online` to get your **Measurement ID** (e.g. `G-1234567890`).
 3. In each HTML file, replace `G-XXXXXXXXXX` with your actual ID:
    ```html
    <script async src="https://www.googletagmanager.com/gtag/js?id=G-1234567890"></script>

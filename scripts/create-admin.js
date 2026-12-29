@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 'use strict';
 
 /**
@@ -6,7 +6,7 @@
  * Usage:
  *   node scripts/create-admin.js
  * Or non-interactive:
- *   AOK_INIT_ADMIN_USER=admin AOK_INIT_ADMIN_EMAIL=admin@aok.site.je AOK_INIT_ADMIN_NAME="Principal" AOK_INIT_ADMIN_PASS="..." node scripts/create-admin.js
+ *   AOK_INIT_ADMIN_USER=admin AOK_INIT_ADMIN_EMAIL=admin@aokschool.online AOK_INIT_ADMIN_NAME="Principal" AOK_INIT_ADMIN_PASS="..." node scripts/create-admin.js
  */
 
 const path = require('path');
@@ -62,7 +62,7 @@ function askHidden(question) {
     const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
     console.log('\n=== The Ambassadors of Knowledge — Admin Account Setup ===');
     if (!username) username = await ask(rl, 'Admin username (e.g. principal): ');
-    if (!email) email = await ask(rl, 'Admin email (e.g. principal@aok.site.je): ');
+    if (!email) email = await ask(rl, 'Admin email (e.g. principal@aokschool.online): ');
     if (!name) name = await ask(rl, 'Full display name: ');
     rl.close();
 
