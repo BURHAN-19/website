@@ -37,14 +37,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Google Analytics 4 Placeholder -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
+  <!-- Google Analytics 4 (externalized for strict CSP) -->
+  <script src="js/analytics.js" defer></script>
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -359,6 +353,18 @@
     </div>
   </div>
 
+  <!-- Published Faculty Directory (Synced from Admin CMS) -->
+  <section id="faculty" class="section section-alt">
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="section-tag">Our Educators</span>
+        <h2 class="section-title">Dedicated Faculty &amp; Leadership</h2>
+        <p class="section-desc">Meet the teachers and academic coordinators guiding our students from Playgroup through Matric Arts.</p>
+      </div>
+      <div id="live-faculty-grid" class="faculty-public-grid"></div>
+    </div>
+  </section>
+
   <!-- CTA Banner -->
   <div class="container">
     <div class="cta-banner">
@@ -395,7 +401,7 @@
             <a href="fees.html">Fee Schedule</a>
             <a href="about.html#gallery">Picture Gallery</a>
             <a href="contact.html">Contact & Admissions</a>
-            <a href="admin/login.html" style="color: #93c5fd; display: inline-flex; align-items: center; gap: 4px;">
+            <a href="/admin/login" style="color: #93c5fd; display: inline-flex; align-items: center; gap: 4px;">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
               Staff & Admin Portal
             </a>
@@ -434,7 +440,7 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 The Ambassadors of Knowledge. All Rights Reserved.</p>
-        <p>Canonical Website: <a href="https://aok.site.je/" style="color: #93c5fd;">aok.site.je</a> • <a href="admin/login.html" style="color: #cbd5e1; display: inline-flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Admin Login</a></p>
+        <p>Canonical Website: <a href="https://aok.site.je/" style="color: #93c5fd;">aok.site.je</a> • <a href="/admin/login" style="color: #cbd5e1; display: inline-flex; align-items: center; gap: 4px;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> Admin Login</a></p>
       </div>
     </div>
   </footer>
@@ -447,5 +453,6 @@
 
   <!-- JavaScript -->
   <script src="js/main.js"></script>
+  <script src="js/site-sync.js"></script>
 </body>
 </html>

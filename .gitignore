@@ -9,11 +9,24 @@ desktop.ini
 *.swp
 *.swo
 
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Runtime Data, Users, Sessions & Uploaded Media
+data/users.json
+data/sessions.json
+data/rate-limits.json
+data/db.json
+data/audit-logs.json
+data/*.tmp
+uploads/*
+!uploads/.gitkeep
+
 # Vercel & Node
 .vercel
 node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-

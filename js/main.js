@@ -148,39 +148,23 @@ function initContactForm() {
     };
   }
 
-  // Sync inquiry directly to local admin database store
-  function saveInquiryToAdminDB(data) {
+  // Submit inquiry securely to backend API (server-side validation + rate limiting)
+  async function saveInquiryToAdminDB(data) {
+    if (window.location.protocol === 'file:') return;
     try {
-      const dbKey = 'aok_school_database_v1';
-      let db = null;
-      const raw = localStorage.getItem(dbKey);
-      if (raw) {
-        db = JSON.parse(raw);
-      }
-      if (!db) {
-        db = { inquiries: [] };
-      }
-      if (!db.inquiries) {
-        db.inquiries = [];
-      }
-
-      const newInq = {
-        id: `inq_${Date.now()}`,
-        parentName: data.name,
-        studentName: data.studentName,
-        phone: data.phone,
-        grade: data.grade,
-        message: data.message,
-        status: 'new',
-        createdAt: new Date().toISOString(),
-        notes: 'Submitted via website online inquiry form.'
-      };
-
-      db.inquiries.unshift(newInq);
-      localStorage.setItem(dbKey, JSON.stringify(db));
-      window.dispatchEvent(new Event('aok_db_updated'));
+      await fetch('/api/public/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          parentName: data.name,
+          studentName: data.studentName,
+          phone: data.phone,
+          grade: data.grade,
+          message: data.message,
+        }),
+      });
     } catch (e) {
-      console.warn('Could not record inquiry in local admin database:', e);
+      console.warn('Could not record inquiry on server:', e);
     }
   }
 
@@ -228,8 +212,8 @@ function initContactForm() {
 }
 
 
-// Image Gallery Lightbox Modal
-function initLightbox() {
+// Image Gallery Lightbox Modal (exposed globally so site-sync can rebind after dynamic render)
+window.initLightbox = function initLightbox() {
   const galleryItems = document.querySelectorAll('.gallery-item');
   const modal = document.getElementById('gallery-lightbox');
   if (!modal || galleryItems.length === 0) return;
@@ -261,32 +245,8 @@ function initLightbox() {
     });
   });
 
-  if (closeBtn) {
-    closeBtn.addEventListener('click', () => modal.classList.remove('active'));
-  }
-
-  if (prevBtn) {
-    prevBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex - 1);
-    });
-  }
-
-  if (nextBtn) {
-    nextBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      showImage(currentIndex + 1);
-    });
-  }
-
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) modal.classList.remove('active');
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (!modal.classList.contains('active')) return;
-    if (e.key === 'Escape') modal.classList.remove('active');
-    if (e.key === 'ArrowLeft') showImage(currentIndex - 1);
-    if (e.key === 'ArrowRight') showImage(currentIndex + 1);
-  });
-}
+  if (closeBtn) closeBtn.onclick = () => modal.classList.remove('active');
+  if (prevBtn) prevBtn.onclick = (e) => { e.stopPropagation(); showImage(currentIndex - 1); };
+  if (nextBtn) nextBtn.onclick = (e) => { e.stopPropagation(); showImage(currentIndex + 1); };
+  modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('active'); };
+};

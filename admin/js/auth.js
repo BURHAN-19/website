@@ -1,181 +1,130 @@
 /**
- * The Ambassadors of Knowledge - Admin Authentication & Session Management
+ * The Ambassadors of Knowledge — Client Authentication Helper
+ * ZERO hardcoded credentials. ZERO localStorage sessions or passwords.
+ * All authentication is enforced server-side with HttpOnly, SameSite=Strict cookies and CSRF tokens.
  */
+(function () {
+  'use strict';
 
-const AOK_AUTH_KEY = 'aok_admin_session_v1';
+  let csrfToken = null;
+  let currentUser = null;
 
-const ADMIN_ACCOUNTS = [
-  {
-    id: 'user_01',
-    username: 'admin',
-    email: 'admin@aok.site.je',
-    password: 'admin123',
-    name: 'Shahzad Ali Shah Jaffri',
-    role: 'Super Administrator & Principal',
-    qualification: 'MBA Finance',
-    badge: 'Executive',
-    avatar: '/assets/images/principal.jpg'
-  },
-  {
-    id: 'user_02',
-    username: 'accounts',
-    email: 'accounts@aok.site.je',
-    password: 'accounts123',
-    name: 'Syed Ali Asghar',
-    role: 'Accounts & Fee Incharge',
-    qualification: 'B.Com / PIPFA',
-    badge: 'Finance',
-    avatar: '/assets/images/logo.png'
-  },
-  {
-    id: 'user_03',
-    username: 'coordinator',
-    email: 'coordinator@aok.site.je',
-    password: 'academic123',
-    name: 'Sir Usman Ali',
-    role: 'Academic Coordinator',
-    qualification: 'M.A. English, B.Ed',
-    badge: 'Academics',
-    avatar: '/assets/images/logo.png'
-  }
-];
-
-class AuthManager {
-  constructor() {
-    this.sessionKey = AOK_AUTH_KEY;
-    this.accounts = this.loadAccounts();
+  function setCsrfToken(token) {
+    csrfToken = token || null;
   }
 
-  getLoginUrl() {
-    // If running in file:// or cleanUrls
-    if (window.location.protocol === 'file:') return 'login.html';
-    return window.location.pathname.endsWith('.html') ? '/admin/login.html' : '/admin/login';
+  function getCsrfToken() {
+    return csrfToken;
   }
 
-  getDashboardUrl() {
-    if (window.location.protocol === 'file:') return 'index.html';
-    return window.location.pathname.endsWith('.html') ? '/admin/index.html' : '/admin';
+  async function fetchLoginCsrf() {
+    const res = await fetch('/api/auth/csrf', {
+      method: 'GET',
+      credentials: 'same-origin',
+      headers: { Accept: 'application/json' },
+    });
+    if (!res.ok) throw new Error('Unable to initialize security token.');
+    const data = await res.json();
+    csrfToken = data.csrfToken || null;
+    return csrfToken;
   }
 
-  loadAccounts() {
-    const saved = localStorage.getItem('aok_custom_accounts');
-    if (saved) {
-      try {
-        return JSON.parse(saved);
-      } catch (e) {
-        return ADMIN_ACCOUNTS;
-      }
-    }
-    return ADMIN_ACCOUNTS;
-  }
-
-  saveAccounts(accounts) {
-    localStorage.setItem('aok_custom_accounts', JSON.stringify(accounts));
-    this.accounts = accounts;
-  }
-
-  login(usernameOrEmail, password, rememberMe = true) {
-    const user = this.accounts.find(acc => 
-      (acc.username.toLowerCase() === usernameOrEmail.trim().toLowerCase() ||
-       acc.email.toLowerCase() === usernameOrEmail.trim().toLowerCase()) &&
-      acc.password === password
-    );
-
-    if (user) {
-      const sessionData = {
-        userId: user.id,
-        username: user.username,
-        email: user.email,
-        name: user.name,
-        role: user.role,
-        qualification: user.qualification || '',
-        badge: user.badge,
-        avatar: user.avatar,
-        loginTime: new Date().toISOString(),
-        expiresAt: rememberMe ? Date.now() + (30 * 24 * 60 * 60 * 1000) : Date.now() + (8 * 60 * 60 * 1000)
-      };
-
-      if (rememberMe) {
-        localStorage.setItem(this.sessionKey, JSON.stringify(sessionData));
-      } else {
-        sessionStorage.setItem(this.sessionKey, JSON.stringify(sessionData));
-      }
-
-      if (window.AOK_DB) {
-        window.AOK_DB.logAction('User ' + user.name + ' (' + user.role + ') logged into Admin Dashboard.', 'AUTH_LOGIN', user.name);
-      }
-
-      return { success: true, user: sessionData };
-    }
-
-    return { success: false, message: 'Invalid username/email or password. Please try again.' };
-  }
-
-  logout() {
-    const user = this.getCurrentUser();
-    if (user && window.AOK_DB) {
-      window.AOK_DB.logAction('User ' + user.name + ' logged out of Admin Panel.', 'AUTH_LOGOUT', user.name);
-    }
-    localStorage.removeItem(this.sessionKey);
-    sessionStorage.removeItem(this.sessionKey);
-    window.location.href = this.getLoginUrl();
-  }
-
-  getCurrentUser() {
+  async function checkSession() {
     try {
-      const sessionStr = localStorage.getItem(this.sessionKey) || sessionStorage.getItem(this.sessionKey);
-      if (!sessionStr) return null;
-
-      const session = JSON.parse(sessionStr);
-      if (session.expiresAt && Date.now() > session.expiresAt) {
-        this.logout();
+      const res = await fetch('/api/auth/me', {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) {
+        currentUser = null;
         return null;
       }
-      return session;
-    } catch (e) {
+      const data = await res.json();
+      currentUser = data.user || null;
+      if (data.csrfToken) csrfToken = data.csrfToken;
+      return currentUser;
+    } catch {
+      currentUser = null;
       return null;
     }
   }
 
-  isAuthenticated() {
-    return this.getCurrentUser() !== null;
+  async function login(username, password, rememberMe) {
+    if (!csrfToken) await fetchLoginCsrf();
+    const res = await fetch('/api/auth/login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-CSRF-Token': csrfToken || '',
+      },
+      body: JSON.stringify({ username, password, rememberMe: Boolean(rememberMe) }),
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.success) {
+      currentUser = data.user;
+      csrfToken = data.csrfToken || null;
+      return { success: true, user: data.user };
+    }
+    // Refresh pre-login CSRF token on failure if needed
+    if (res.status === 403) {
+      await fetchLoginCsrf().catch(() => {});
+    }
+    return {
+      success: false,
+      status: res.status,
+      message: data.error || 'Sign in failed. Please check your credentials.',
+      retryAfterSeconds: data.retryAfterSeconds || 0,
+    };
   }
 
-  requireAuth() {
-    if (!this.isAuthenticated()) {
-      window.location.href = this.getLoginUrl();
-      return false;
+  async function logout() {
+    try {
+      await fetch('/api/auth/logout', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          Accept: 'application/json',
+          'X-CSRF-Token': csrfToken || '',
+        },
+      });
+    } finally {
+      currentUser = null;
+      csrfToken = null;
+      window.location.replace('/admin/login');
     }
-    return true;
   }
 
-  redirectIfAuthenticated() {
-    if (this.isAuthenticated()) {
-      window.location.href = this.getDashboardUrl();
-      return true;
+  async function changePassword(currentPassword, newPassword, confirmPassword) {
+    const res = await fetch('/api/auth/change-password', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+        'X-CSRF-Token': csrfToken || '',
+      },
+      body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.success) {
+      if (data.csrfToken) csrfToken = data.csrfToken;
+      return { success: true };
     }
-    return false;
+    return { success: false, message: data.error || 'Could not update password.' };
   }
 
-  changePassword(currentPassword, newPassword) {
-    const user = this.getCurrentUser();
-    if (!user) return { success: false, message: 'No active session.' };
-
-    const acc = this.accounts.find(a => a.id === user.userId);
-    if (!acc) return { success: false, message: 'Account not found.' };
-
-    if (acc.password !== currentPassword) {
-      return { success: false, message: 'Current password is incorrect.' };
-    }
-
-    acc.password = newPassword;
-    this.saveAccounts(this.accounts);
-    if (window.AOK_DB) {
-      window.AOK_DB.logAction('Password changed for user ' + user.username, 'SECURITY');
-    }
-    return { success: true };
-  }
-}
-
-// Global Auth Singleton
-window.SchoolAuth = new AuthManager();
+  window.SchoolAuth = {
+    getCsrfToken,
+    setCsrfToken,
+    fetchLoginCsrf,
+    checkSession,
+    getCurrentUser: () => currentUser,
+    login,
+    logout,
+    changePassword,
+  };
+})();

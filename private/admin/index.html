@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Admin Dashboard | The Ambassadors of Knowledge</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+
+  <div id="global-loading-bar" class="loading-bar" aria-hidden="true"></div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+  <div class="admin-layout" id="admin-layout">
+
+    <!-- Collapsible Sidebar -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Admin navigation">
+      <div class="sidebar-header">
+        <img src="/assets/images/logo.png" alt="AOK Logo" class="sidebar-logo">
+        <div class="sidebar-brand-text">
+          <div class="sidebar-brand-name">AOK School</div>
+          <span class="sidebar-brand-sub">Admin Portal</span>
+        </div>
+        <button id="sidebar-collapse-btn" class="sidebar-collapse-btn" type="button" aria-label="Collapse sidebar" title="Collapse / Expand sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="sidebar-heading">Overview &amp; CMS</div>
+
+        <button type="button" class="sidebar-item active" data-view="dashboard" title="Dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="cms" title="Banners &amp; Site Content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+          <span>Banners &amp; CMS</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="notices" title="Announcements &amp; Notices">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          <span>Announcements</span>
+          <span id="badge-notices-count" class="sidebar-item-badge blue">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="events" title="School Events">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          <span>Events</span>
+          <span id="badge-events-count" class="sidebar-item-badge blue">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="gallery" title="Photo Gallery">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+          <span>Photo Gallery</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="staff" title="Faculty &amp; Contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span>Faculty &amp; Staff</span>
+        </button>
+
+        <div class="sidebar-heading">Admissions &amp; Records</div>
+
+        <button type="button" class="sidebar-item" data-view="inquiries" title="Inquiries">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>Inquiries</span>
+          <span id="badge-inquiries-count" class="sidebar-item-badge">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="students" title="Students">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <span>Student Directory</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-view="fees" title="Fees &amp; Challans">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          <span>Fees &amp; Challans</span>
+        </button>
+
+        <div class="sidebar-heading">System</div>
+
+        <button type="button" class="sidebar-item" data-view="settings" title="Settings &amp; Security">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Settings &amp; Security</span>
+        </button>
+
+        <div class="sidebar-spacer"></div>
+        <button type="button" class="sidebar-item" id="sidebar-open-preview" title="Live Site Preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <span>Live Site Preview</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <img src="/assets/images/principal.jpg" alt="Admin avatar" class="sidebar-user-avatar">
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-name">Administrator</div>
+            <div class="sidebar-user-role">Authorized</div>
+          </div>
+        </div>
+        <button type="button" class="action-logout btn-icon del" title="Sign Out" aria-label="Sign Out">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="admin-main">
+
+      <!-- Top Admin Bar -->
+      <header class="admin-header">
+        <div class="header-left">
+          <button type="button" id="mobile-sidebar-toggle" class="mobile-menu-toggle" aria-label="Toggle navigation menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <div class="header-title-box">
+            <h2 id="header-view-title">Dashboard</h2>
+            <div class="header-breadcrumb">
+              <span>Admin</span> / <span id="header-breadcrumb-view">Overview</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <button type="button" id="btn-top-preview" class="header-action-btn accent">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            <span class="hide-sm">Live Preview</span>
+          </button>
+
+          <button type="button" id="btn-top-inquiries" class="header-icon-btn" title="Pending Inquiries" aria-label="Pending Inquiries">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+            <span id="header-inquiries-badge" class="header-icon-badge" style="display:none;">0</span>
+          </button>
+
+          <div class="user-menu-wrap">
+            <button type="button" id="user-menu-trigger" class="user-menu-trigger" aria-haspopup="true" aria-expanded="false">
+              <img src="/assets/images/principal.jpg" alt="Admin" class="header-user-avatar">
+              <div class="hide-sm" style="text-align:left;line-height:1.2;">
+                <div class="header-user-name">Administrator</div>
+                <div class="header-user-role">Admin</div>
+              </div>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div id="user-menu-dropdown" class="user-menu-dropdown" role="menu">
+              <button type="button" class="user-menu-item" id="menu-change-password" role="menuitem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                Change Password
+              </button>
+              <a href="/" target="_blank" rel="noopener noreferrer" class="user-menu-item" role="menuitem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                Open Public Site
+              </a>
+              <div class="user-menu-divider"></div>
+              <button type="button" class="user-menu-item danger action-logout" role="menuitem">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                Sign Out
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div class="admin-content">
+
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <section id="view-dashboard" class="admin-view active">
+          <div id="dashboard-stats-grid" class="metrics-grid">
+            <div class="metric-card" data-nav="notices">
+              <div>
+                <div class="metric-label">Announcements</div>
+                <div id="kpi-notices-total" class="metric-value">—</div>
+                <div id="kpi-notices-sub" class="metric-trend positive">Loading...</div>
+              </div>
+              <div class="metric-icon-wrap blue">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              </div>
+            </div>
+
+            <div class="metric-card secondary" data-nav="events">
+              <div>
+                <div class="metric-label">Events</div>
+                <div id="kpi-events-total" class="metric-value">—</div>
+                <div id="kpi-events-sub" class="metric-trend neutral">Loading...</div>
+              </div>
+              <div class="metric-icon-wrap">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              </div>
+            </div>
+
+            <div class="metric-card accent" data-nav="gallery">
+              <div>
+                <div class="metric-label">Gallery Items</div>
+                <div id="kpi-gallery-total" class="metric-value">—</div>
+                <div id="kpi-gallery-sub" class="metric-trend positive">Loading...</div>
+              </div>
+              <div class="metric-icon-wrap green">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              </div>
+            </div>
+
+            <div class="metric-card warning" data-nav="inquiries">
+              <div>
+                <div class="metric-label">Inquiries</div>
+                <div id="kpi-inquiries-total" class="metric-value">—</div>
+                <div id="kpi-inquiries-sub" class="metric-trend alert">Loading...</div>
+              </div>
+              <div class="metric-icon-wrap amber">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent Admission Inquiries</h3>
+                  <p class="card-subtitle">Direct submissions from the public website</p>
+                </div>
+                <button type="button" class="btn btn-sm btn-secondary" data-nav="inquiries">View All</button>
+              </div>
+              <div id="dashboard-recent-inquiries" class="feed-list">
+                <div class="skeleton-row"></div>
+                <div class="skeleton-row"></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Quick Actions</h3>
+                  <p class="card-subtitle">Fast content &amp; security workflows</p>
+                </div>
+              </div>
+              <div class="quick-actions-grid">
+                <button type="button" class="btn btn-primary" data-quick="new-notice">+ Post Announcement</button>
+                <button type="button" class="btn btn-accent" data-quick="new-event">+ Create Event</button>
+                <button type="button" class="btn btn-secondary" data-quick="new-gallery">+ Upload Gallery Photo</button>
+                <button type="button" class="btn btn-secondary" data-quick="new-staff">+ Add Faculty Member</button>
+                <button type="button" class="btn btn-secondary" data-nav="cms">Edit Homepage Banner &amp; Contact</button>
+                <button type="button" class="btn btn-secondary" id="quick-open-preview">Open Live Site Preview</button>
+              </div>
+              <div class="ops-mini-strip">
+                <div><span>Students</span><strong id="mini-students">0</strong></div>
+                <div><span>Faculty</span><strong id="mini-faculty">0</strong></div>
+                <div><span>Fee Recovery</span><strong id="mini-recovery">0%</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. WEBSITE BANNERS & CMS -->
+        <section id="view-cms" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Homepage Banners, Contact &amp; Site Content</h3>
+                <p class="card-subtitle">Edit live website text, contact details, banner image, and fees. Publish instantly.</p>
+              </div>
+              <div class="card-actions flex-wrap">
+                <button type="button" id="cms-btn-reset" class="btn btn-sm btn-secondary">Reset Defaults</button>
+                <button type="button" id="cms-btn-preview" class="btn btn-sm btn-secondary">Preview Changes</button>
+                <button type="button" id="cms-btn-publish" class="btn btn-sm btn-accent">Save &amp; Publish</button>
+              </div>
+            </div>
+
+            <div class="cms-nav-tabs" role="tablist">
+              <button type="button" class="cms-tab-btn active" data-cms-tab="hero">Homepage Banner</button>
+              <button type="button" class="cms-tab-btn" data-cms-tab="general">Contact Info</button>
+              <button type="button" class="cms-tab-btn" data-cms-tab="leadership">Principal Message</button>
+              <button type="button" class="cms-tab-btn" data-cms-tab="fees">Tuition Fees</button>
+              <button type="button" class="cms-tab-btn" data-cms-tab="about">Vision &amp; Mission</button>
+            </div>
+
+            <div id="cms-tab-hero" class="cms-tab-pane active">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="cms-hero-banner-status">Hero Banner Status</label>
+                  <select id="cms-hero-banner-status" class="form-control">
+                    <option value="published">Published (Live on Website)</option>
+                    <option value="draft">Draft (Hidden)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cms-hero-ann-status">Top Announcement Strip</label>
+                  <select id="cms-hero-ann-status" class="form-control">
+                    <option value="published">Published (Visible)</option>
+                    <option value="draft">Draft (Hidden)</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="cms-hero-ann-text">Homepage Announcement Banner Text</label>
+                  <input type="text" id="cms-hero-ann-text" class="form-control" maxlength="300" placeholder="e.g. Admissions Open 2026-2027 — Apply Today!">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="cms-hero-motto-tag">Hero Motto Badge</label>
+                  <input type="text" id="cms-hero-motto-tag" class="form-control" maxlength="100">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="cms-hero-title">Hero Headline</label>
+                  <input type="text" id="cms-hero-title" class="form-control" maxlength="200">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label" for="cms-hero-desc">Hero Description</label>
+                  <textarea id="cms-hero-desc" class="form-control" rows="3" maxlength="800"></textarea>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Hero Banner Background Image (Optional — Drag &amp; Drop)</label>
+                  <div class="dropzone" data-upload-target="cms-hero-banner-image">
+                    <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="dropzone-input">
+                    <div class="dropzone-prompt">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                      <span>Drag &amp; drop an image here, or click to browse (JPG, PNG, WebP, GIF • max 5 MB)</span>
+                    </div>
+                    <div class="dropzone-preview" hidden>
+                      <img alt="Banner preview">
+                      <button type="button" class="btn btn-sm btn-danger dropzone-clear">Remove Image</button>
+                    </div>
+                  </div>
+                  <input type="hidden" id="cms-hero-banner-image">
+                </div>
+                <div class="form-group"><label class="form-label" for="cms-hero-stat1-title">Stat 1 Title</label><input type="text" id="cms-hero-stat1-title" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-hero-stat1-desc">Stat 1 Label</label><input type="text" id="cms-hero-stat1-desc" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-hero-stat2-title">Stat 2 Title</label><input type="text" id="cms-hero-stat2-title" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-hero-stat2-desc">Stat 2 Label</label><input type="text" id="cms-hero-stat2-desc" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-hero-stat3-title">Stat 3 Title</label><input type="text" id="cms-hero-stat3-title" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-hero-stat3-desc">Stat 3 Label</label><input type="text" id="cms-hero-stat3-desc" class="form-control"></div>
+              </div>
+            </div>
+
+            <div id="cms-tab-general" class="cms-tab-pane" style="display:none;">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="cms-school-name">School Official Name</label><input type="text" id="cms-school-name" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-slogan">Slogan / Motto</label><input type="text" id="cms-slogan" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-admissions-badge">Topbar Admissions Badge</label><input type="text" id="cms-admissions-badge" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-phone">Official Phone Number</label><input type="text" id="cms-phone" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-whatsapp">WhatsApp Number (digits only)</label><input type="text" id="cms-whatsapp" class="form-control" placeholder="923475409209"></div>
+                <div class="form-group"><label class="form-label" for="cms-email">Official Email</label><input type="email" id="cms-email" class="form-control"></div>
+                <div class="form-group full-width"><label class="form-label" for="cms-address">Campus Physical Address</label><input type="text" id="cms-address" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-office-hours">Office Hours</label><input type="text" id="cms-office-hours" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-sunday-status">Weekend / Sunday Status</label><input type="text" id="cms-sunday-status" class="form-control"></div>
+              </div>
+            </div>
+
+            <div id="cms-tab-leadership" class="cms-tab-pane" style="display:none;">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="cms-leader-name">Principal Full Name</label><input type="text" id="cms-leader-name" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-leader-qual">Qualification</label><input type="text" id="cms-leader-qual" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-leader-role">Role Designation</label><input type="text" id="cms-leader-role" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-leader-org">Organization</label><input type="text" id="cms-leader-org" class="form-control"></div>
+                <div class="form-group full-width">
+                  <label class="form-label">Principal Portrait Photo (Drag &amp; Drop)</label>
+                  <div class="dropzone" data-upload-target="cms-leader-photo">
+                    <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="dropzone-input">
+                    <div class="dropzone-prompt"><span>Drop portrait image or click to upload</span></div>
+                    <div class="dropzone-preview" hidden>
+                      <img alt="Principal preview">
+                      <button type="button" class="btn btn-sm btn-danger dropzone-clear">Remove Image</button>
+                    </div>
+                  </div>
+                  <input type="hidden" id="cms-leader-photo">
+                </div>
+                <div class="form-group full-width"><label class="form-label" for="cms-leader-quote">Highlight Quote</label><textarea id="cms-leader-quote" class="form-control" rows="3"></textarea></div>
+                <div class="form-group full-width"><label class="form-label" for="cms-leader-msg">Full Message</label><textarea id="cms-leader-msg" class="form-control" rows="4"></textarea></div>
+              </div>
+            </div>
+
+            <div id="cms-tab-fees" class="cms-tab-pane" style="display:none;">
+              <div class="form-grid">
+                <div class="form-group"><label class="form-label" for="cms-fee-playgroup">Playgroup (PKR)</label><input type="number" id="cms-fee-playgroup" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-nursery">Nursery (PKR)</label><input type="number" id="cms-fee-nursery" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-prep">Prep (PKR)</label><input type="number" id="cms-fee-prep" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class1">Class 1 (PKR)</label><input type="number" id="cms-fee-class1" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class2">Class 2 (PKR)</label><input type="number" id="cms-fee-class2" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class3">Class 3 (PKR)</label><input type="number" id="cms-fee-class3" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class4">Class 4 (PKR)</label><input type="number" id="cms-fee-class4" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class5">Class 5 (PKR)</label><input type="number" id="cms-fee-class5" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class6">Class 6 (PKR)</label><input type="number" id="cms-fee-class6" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class7">Class 7 (PKR)</label><input type="number" id="cms-fee-class7" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class8">Class 8 (PKR)</label><input type="number" id="cms-fee-class8" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-pre9">Pre-9 Arts (PKR)</label><input type="number" id="cms-fee-pre9" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class9">Class 9 Arts (PKR)</label><input type="number" id="cms-fee-class9" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-class10">Class 10 Arts (PKR)</label><input type="number" id="cms-fee-class10" class="form-control"></div>
+                <div class="form-group"><label class="form-label" for="cms-fee-sibling">Sibling Discount (%)</label><input type="number" id="cms-fee-sibling" class="form-control" min="0" max="100"></div>
+              </div>
+            </div>
+
+            <div id="cms-tab-about" class="cms-tab-pane" style="display:none;">
+              <div class="form-grid">
+                <div class="form-group full-width"><label class="form-label" for="cms-about-heritage">Heritage Headline</label><input type="text" id="cms-about-heritage" class="form-control"></div>
+                <div class="form-group full-width"><label class="form-label" for="cms-about-vision">Vision Statement</label><textarea id="cms-about-vision" class="form-control" rows="3"></textarea></div>
+                <div class="form-group full-width"><label class="form-label" for="cms-about-mission">Mission Statement</label><textarea id="cms-about-mission" class="form-control" rows="3"></textarea></div>
+                <div class="form-group full-width"><label class="form-label" for="cms-about-values">Core Values</label><textarea id="cms-about-values" class="form-control" rows="3"></textarea></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. ANNOUNCEMENTS & NOTICES -->
+        <section id="view-notices" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Announcements &amp; Notice Board</h3>
+                <p class="card-subtitle">Create, edit, publish/draft, and manage school notices synced to the public website.</p>
+              </div>
+              <div class="card-actions">
+                <select id="notices-status-filter" class="filter-select">
+                  <option value="all">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+                <button type="button" id="btn-add-notice" class="btn btn-sm btn-primary">+ New Announcement</button>
+              </div>
+            </div>
+            <div id="notices-cards-grid" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- 4. EVENTS -->
+        <section id="view-events" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">School Events Calendar</h3>
+                <p class="card-subtitle">Manage ceremonies, celebrations, PTMs, and study tours shown on the website.</p>
+              </div>
+              <div class="card-actions">
+                <select id="events-status-filter" class="filter-select">
+                  <option value="all">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+                <button type="button" id="btn-add-event" class="btn btn-sm btn-primary">+ New Event</button>
+              </div>
+            </div>
+            <div id="events-cards-grid" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- 5. PHOTO GALLERY -->
+        <section id="view-gallery" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Photo Gallery Manager</h3>
+                <p class="card-subtitle">Drag-and-drop photo uploads with live previews and Draft/Published controls.</p>
+              </div>
+              <div class="card-actions">
+                <select id="gallery-status-filter" class="filter-select">
+                  <option value="all">All Statuses</option>
+                  <option value="published">Published</option>
+                  <option value="draft">Draft</option>
+                </select>
+                <button type="button" id="btn-add-gallery" class="btn btn-sm btn-primary">+ Upload Photo</button>
+              </div>
+            </div>
+            <div id="gallery-items-grid" class="cards-grid gallery-admin-grid"></div>
+          </div>
+        </section>
+
+        <!-- 6. FACULTY & STAFF -->
+        <section id="view-staff" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Faculty &amp; Staff Directory</h3>
+                <p class="card-subtitle">Manage educator profiles and toggle visibility on the public About page.</p>
+              </div>
+              <button type="button" id="btn-add-staff" class="btn btn-sm btn-primary">+ Add Faculty Member</button>
+            </div>
+            <div id="staff-cards-grid" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- 7. INQUIRIES -->
+        <section id="view-inquiries" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Admission Inquiries</h3>
+                <p class="card-subtitle">Review and follow up on prospective student inquiries from the website.</p>
+              </div>
+              <button type="button" id="btn-export-inquiries" class="btn btn-sm btn-secondary">Export CSV</button>
+            </div>
+            <div class="table-toolbar">
+              <div class="table-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="inquiries-search" placeholder="Search parent, child, or phone...">
+              </div>
+              <select id="inquiries-status-filter" class="filter-select">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="interview_scheduled">Interview Set</option>
+                <option value="admitted">Admitted</option>
+                <option value="declined">Declined</option>
+              </select>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Parent</th><th>Student</th><th>Grade</th><th>Message</th><th>Date</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="inquiries-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. STUDENTS -->
+        <section id="view-students" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Student Directory</h3>
+                <p class="card-subtitle">Enroll and manage active student records.</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" id="btn-export-students" class="btn btn-sm btn-secondary">Export CSV</button>
+                <button type="button" id="btn-add-student" class="btn btn-sm btn-primary">+ Enroll Student</button>
+              </div>
+            </div>
+            <div class="table-toolbar">
+              <div class="table-search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="students-search" placeholder="Search name, roll no, or phone...">
+              </div>
+              <select id="students-fee-filter" class="filter-select">
+                <option value="all">All Fee Statuses</option>
+                <option value="paid">Paid</option>
+                <option value="unpaid">Unpaid</option>
+              </select>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Roll No</th><th>Student</th><th>Father</th><th>Grade</th><th>Phone</th><th>Monthly Fee</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="students-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. FEES -->
+        <section id="view-fees" class="admin-view">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h3 class="card-title">Fee Collection &amp; Challans</h3>
+                <p class="card-subtitle">Record cash/bank payments and print 3-copy fee challans.</p>
+              </div>
+              <div class="card-actions">
+                <button type="button" id="btn-record-fee-payment" class="btn btn-sm btn-primary">+ Record Payment</button>
+              </div>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Challan</th><th>Student</th><th>Grade</th><th>Month</th><th>Amount</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="fees-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. SETTINGS & SECURITY -->
+        <section id="view-settings" class="admin-view">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">School Profile &amp; Challan Settings</h3>
+              </div>
+              <form id="settings-form">
+                <div class="form-grid">
+                  <div class="form-group"><label class="form-label" for="set-school-name">School Name</label><input type="text" id="set-school-name" class="form-control" required></div>
+                  <div class="form-group"><label class="form-label" for="set-slogan">Motto</label><input type="text" id="set-slogan" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-phone">Phone</label><input type="text" id="set-phone" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-email">Email</label><input type="email" id="set-email" class="form-control"></div>
+                  <div class="form-group full-width"><label class="form-label" for="set-address">Campus Address</label><input type="text" id="set-address" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-principal">Principal Name</label><input type="text" id="set-principal" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-principal-qual">Qualification</label><input type="text" id="set-principal-qual" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-session">Academic Session</label><input type="text" id="set-session" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-bank-name">Bank Name</label><input type="text" id="set-bank-name" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-account-title">Account Title</label><input type="text" id="set-account-title" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-account-num">Account / IBAN</label><input type="text" id="set-account-num" class="form-control"></div>
+                  <div class="form-group"><label class="form-label" for="set-challan-due">Challan Due Day</label><input type="number" id="set-challan-due" class="form-control" min="1" max="28"></div>
+                </div>
+                <div style="margin-top:1.25rem;text-align:right;">
+                  <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="stack-col">
+              <div class="card">
+                <div class="card-header"><h3 class="card-title">Change Admin Password</h3></div>
+                <form id="password-change-form" class="stack-form">
+                  <div class="form-group"><label class="form-label" for="pwd-current">Current Password</label><input type="password" id="pwd-current" class="form-control" autocomplete="current-password" required></div>
+                  <div class="form-group"><label class="form-label" for="pwd-new">New Password</label><input type="password" id="pwd-new" class="form-control" autocomplete="new-password" required></div>
+                  <div class="form-group"><label class="form-label" for="pwd-confirm">Confirm New Password</label><input type="password" id="pwd-confirm" class="form-control" autocomplete="new-password" required></div>
+                  <p class="field-hint">Min 10 characters with uppercase, lowercase, number, and symbol. Changing password invalidates all other sessions.</p>
+                  <button type="submit" class="btn btn-primary btn-sm">Update Password</button>
+                </form>
+              </div>
+
+              <div class="card">
+                <div class="card-header"><h3 class="card-title">Database Backup</h3></div>
+                <div class="stack-form">
+                  <a href="/api/admin/backup" class="btn btn-secondary btn-sm" id="btn-export-backup">Download JSON Backup</a>
+                  <button type="button" id="btn-import-backup" class="btn btn-secondary btn-sm">Restore JSON Backup</button>
+                  <input type="file" id="file-restore-input" accept=".json,application/json" style="display:none;">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:1.5rem;">
+            <div class="card-header">
+              <h3 class="card-title">Security &amp; Activity Audit Log</h3>
+              <span class="card-subtitle">Latest 50 server-verified events</span>
+            </div>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Details</th><th>IP</th></tr></thead>
+                <tbody id="audit-logs-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+
+  <!-- Notice Create / Edit Modal -->
+  <div id="modal-notice" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-notice-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-notice-title" class="modal-title">New Announcement</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-notice" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="not-edit-id">
+        <div class="form-grid">
+          <div class="form-group full-width"><label class="form-label" for="not-title">Title *</label><input type="text" id="not-title" class="form-control" maxlength="160" required></div>
+          <div class="form-group">
+            <label class="form-label" for="not-category">Category</label>
+            <select id="not-category" class="form-control">
+              <option value="Admissions">Admissions</option>
+              <option value="Academic">Academic</option>
+              <option value="Holiday">Holiday</option>
+              <option value="Meeting">Meeting</option>
+              <option value="Fees">Fees</option>
+              <option value="General">General</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="not-priority">Priority</label>
+            <select id="not-priority" class="form-control">
+              <option value="Normal">Normal</option>
+              <option value="High">High</option>
+              <option value="Urgent">Urgent</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="not-date">Publish Date</label><input type="date" id="not-date" class="form-control"></div>
+          <div class="form-group">
+            <label class="form-label" for="not-status">Visibility</label>
+            <select id="not-status" class="form-control">
+              <option value="published">Published (Live)</option>
+              <option value="draft">Draft (Hidden)</option>
+            </select>
+          </div>
+          <div class="form-group full-width"><label class="form-label" for="not-audience">Target Audience</label><input type="text" id="not-audience" class="form-control" value="All Parents &amp; Students"></div>
+          <div class="form-group full-width"><label class="form-label" for="not-content">Content *</label><textarea id="not-content" class="form-control" rows="4" maxlength="2000" required></textarea></div>
+          <div class="form-group full-width">
+            <label class="form-label">Optional Banner Image</label>
+            <div class="dropzone" data-upload-target="not-image">
+              <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="dropzone-input">
+              <div class="dropzone-prompt"><span>Drop image or click to upload (JPG, PNG, WebP, GIF)</span></div>
+              <div class="dropzone-preview" hidden><img alt="Notice image preview"><button type="button" class="btn btn-sm btn-danger dropzone-clear">Remove</button></div>
+            </div>
+            <input type="hidden" id="not-image">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-notice">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-notice">Save Announcement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event Create / Edit Modal -->
+  <div id="modal-event" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-event-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-event-title" class="modal-title">Create Event</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-event" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="evt-edit-id">
+        <div class="form-grid">
+          <div class="form-group full-width"><label class="form-label" for="evt-title">Event Title *</label><input type="text" id="evt-title" class="form-control" maxlength="160" required></div>
+          <div class="form-group"><label class="form-label" for="evt-category">Category</label><input type="text" id="evt-category" class="form-control" value="Ceremony" placeholder="Ceremony, Excursion, PTM"></div>
+          <div class="form-group">
+            <label class="form-label" for="evt-status">Visibility</label>
+            <select id="evt-status" class="form-control">
+              <option value="published">Published (Live)</option>
+              <option value="draft">Draft (Hidden)</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="evt-date">Date *</label><input type="date" id="evt-date" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="evt-time">Time</label><input type="text" id="evt-time" class="form-control" placeholder="e.g. 9:00 AM - 12:30 PM"></div>
+          <div class="form-group full-width"><label class="form-label" for="evt-location">Location</label><input type="text" id="evt-location" class="form-control" value="AOK Main Campus, Satramile"></div>
+          <div class="form-group full-width"><label class="form-label" for="evt-desc">Description</label><textarea id="evt-desc" class="form-control" rows="3" maxlength="2000"></textarea></div>
+          <div class="form-group full-width">
+            <label class="form-label">Event Cover Image</label>
+            <div class="dropzone" data-upload-target="evt-image">
+              <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="dropzone-input">
+              <div class="dropzone-prompt"><span>Drop cover photo or click to upload</span></div>
+              <div class="dropzone-preview" hidden><img alt="Event cover preview"><button type="button" class="btn btn-sm btn-danger dropzone-clear">Remove</button></div>
+            </div>
+            <input type="hidden" id="evt-image">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-event">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-event">Save Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Create / Edit Modal -->
+  <div id="modal-gallery" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-gallery-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-gallery-title" class="modal-title">Upload Gallery Photo</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-gallery" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="gal-edit-id">
+        <div class="form-grid">
+          <div class="form-group full-width">
+            <label class="form-label">Photo (Drag &amp; Drop) *</label>
+            <div class="dropzone" data-upload-target="gal-image">
+              <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="dropzone-input">
+              <div class="dropzone-prompt"><span>Drag &amp; drop a photo here, or click to select (max 5 MB)</span></div>
+              <div class="dropzone-preview" hidden><img alt="Gallery preview"><button type="button" class="btn btn-sm btn-danger dropzone-clear">Remove</button></div>
+            </div>
+            <input type="hidden" id="gal-image">
+          </div>
+          <div class="form-group full-width"><label class="form-label" for="gal-title">Title *</label><input type="text" id="gal-title" class="form-control" maxlength="140" required></div>
+          <div class="form-group"><label class="form-label" for="gal-category">Category</label><input type="text" id="gal-category" class="form-control" value="Campus Life"></div>
+          <div class="form-group"><label class="form-label" for="gal-date">Date</label><input type="date" id="gal-date" class="form-control"></div>
+          <div class="form-group full-width">
+            <label class="form-label" for="gal-status">Visibility</label>
+            <select id="gal-status" class="form-control">
+              <option value="published">Published (Live)</option>
+              <option value="draft">Draft (Hidden)</option>
+            </select>
+          </div>
+          <div class="form-group full-width"><label class="form-label" for="gal-caption">Caption</label><textarea id="gal-caption" class="form-control" rows="2" maxlength="600"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-gallery">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-gallery">Save Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Create / Edit Modal -->
+  <div id="modal-staff" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-staff-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-staff-title" class="modal-title">Add Faculty Member</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-staff" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="stf-edit-id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label" for="stf-name">Full Name *</label><input type="text" id="stf-name" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="stf-desig">Designation *</label><input type="text" id="stf-desig" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="stf-qual">Qualification</label><input type="text" id="stf-qual" class="form-control"></div>
+          <div class="form-group"><label class="form-label" for="stf-dept">Department</label><input type="text" id="stf-dept" class="form-control" value="Primary Wing"></div>
+          <div class="form-group"><label class="form-label" for="stf-phone">Phone</label><input type="tel" id="stf-phone" class="form-control"></div>
+          <div class="form-group"><label class="form-label" for="stf-email">Email</label><input type="email" id="stf-email" class="form-control"></div>
+          <div class="form-group">
+            <label class="form-label" for="stf-status">Visibility</label>
+            <select id="stf-status" class="form-control">
+              <option value="published">Published (Live)</option>
+              <option value="draft">Draft (Hidden)</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="stf-joined">Joining Date</label><input type="date" id="stf-joined" class="form-control"></div>
+          <div class="form-group full-width"><label class="form-label" for="stf-bio">Short Bio</label><textarea id="stf-bio" class="form-control" rows="2" maxlength="600"></textarea></div>
+          <div class="form-group full-width">
+            <label class="form-label">Profile Photo (Optional)</label>
+            <div class="dropzone" data-upload-target="stf-photo">
+              <input type="file" accept="image/jpeg,image/png,image/gif,image/webp" class="dropzone-input">
+              <div class="dropzone-prompt"><span>Drop portrait or click to upload</span></div>
+              <div class="dropzone-preview" hidden><img alt="Faculty preview"><button type="button" class="btn btn-sm btn-danger dropzone-clear">Remove</button></div>
+            </div>
+            <input type="hidden" id="stf-photo">
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-staff">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-staff">Save Member</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inquiry Edit Modal -->
+  <div id="modal-inquiry" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Update Inquiry</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-inquiry" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="inq-modal-id">
+        <div class="inquiry-summary-box">
+          <div>Parent: <strong id="inq-modal-parent"></strong></div>
+          <div>Child: <strong id="inq-modal-student"></strong> • <span id="inq-modal-grade" class="badge badge-primary"></span></div>
+          <div>Phone: <strong id="inq-modal-phone"></strong></div>
+          <p id="inq-modal-msg" class="inquiry-msg-quote"></p>
+        </div>
+        <div class="form-group" style="margin-bottom:1rem;">
+          <label class="form-label" for="inq-modal-status">Status</label>
+          <select id="inq-modal-status" class="form-control">
+            <option value="new">New</option>
+            <option value="contacted">Contacted</option>
+            <option value="interview_scheduled">Interview Scheduled</option>
+            <option value="admitted">Admitted</option>
+            <option value="declined">Declined</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="inq-modal-notes">Notes</label>
+          <textarea id="inq-modal-notes" class="form-control" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-inquiry">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-inquiry">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Modal -->
+  <div id="modal-student" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-student-title" class="modal-title">Enroll Student</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-student" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="stu-edit-id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label" for="stu-rollno">Roll No</label><input type="text" id="stu-rollno" class="form-control" placeholder="Auto-generated"></div>
+          <div class="form-group"><label class="form-label" for="stu-fullname">Student Name *</label><input type="text" id="stu-fullname" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="stu-fathername">Father Name *</label><input type="text" id="stu-fathername" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="stu-phone">Phone *</label><input type="tel" id="stu-phone" class="form-control" required></div>
+          <div class="form-group"><label class="form-label" for="stu-grade">Grade</label><input type="text" id="stu-grade" class="form-control" value="Playgroup"></div>
+          <div class="form-group"><label class="form-label" for="stu-section">Section</label><input type="text" id="stu-section" class="form-control" value="A"></div>
+          <div class="form-group"><label class="form-label" for="stu-fee">Monthly Fee (PKR)</label><input type="number" id="stu-fee" class="form-control" value="1500"></div>
+          <div class="form-group">
+            <label class="form-label" for="stu-feestatus">Fee Status</label>
+            <select id="stu-feestatus" class="form-control">
+              <option value="paid">Paid</option>
+              <option value="unpaid">Unpaid</option>
+            </select>
+          </div>
+          <div class="form-group full-width"><label class="form-label" for="stu-address">Address</label><input type="text" id="stu-address" class="form-control"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-student">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-student">Save Student</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Record Fee Modal -->
+  <div id="modal-fee-payment" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Record Fee Payment</h3>
+        <button type="button" class="modal-close-btn" data-close-modal="modal-fee-payment" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group" style="margin-bottom:1rem;"><label class="form-label" for="fee-modal-student">Student *</label><select id="fee-modal-student" class="form-control"></select></div>
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label" for="fee-modal-amount">Amount (PKR) *</label><input type="number" id="fee-modal-amount" class="form-control"></div>
+          <div class="form-group"><label class="form-label" for="fee-modal-month">Month</label><input type="text" id="fee-modal-month" class="form-control"></div>
+          <div class="form-group full-width">
+            <label class="form-label" for="fee-modal-method">Method</label>
+            <select id="fee-modal-method" class="form-control">
+              <option value="Cash (School Counter)">Cash (School Counter)</option>
+              <option value="Bank Transfer (ABL)">Bank Transfer (ABL)</option>
+              <option value="EasyPaisa / JazzCash">EasyPaisa / JazzCash</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal="modal-fee-payment">Cancel</button>
+        <button type="button" class="btn btn-primary" id="btn-save-fee">Record Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reusable Confirmation Modal (No browser confirm()) -->
+  <div id="modal-confirm" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <h3 id="confirm-modal-title" class="modal-title">Confirm Action</h3>
+        <button type="button" class="modal-close-btn" id="confirm-cancel-x" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" style="color:var(--text-body);line-height:1.6;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="confirm-btn-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-btn-ok">Confirm Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Site Preview Modal -->
+  <div id="modal-preview" class="modal-backdrop preview-modal-backdrop" role="dialog" aria-modal="true" aria-label="Live Site Preview">
+    <div class="preview-modal-shell">
+      <div class="preview-toolbar">
+        <div class="preview-toolbar-group">
+          <strong>Live Preview</strong>
+          <select id="preview-page-select" class="filter-select">
+            <option value="/index.html">Homepage</option>
+            <option value="/about.html">About &amp; Faculty</option>
+            <option value="/academics.html">Academics</option>
+            <option value="/fees.html">Fees</option>
+            <option value="/contact.html">Contact</option>
+          </select>
+        </div>
+        <div class="preview-toolbar-group">
+          <button type="button" class="btn btn-sm btn-secondary preview-vp active" data-vp="100%">Desktop</button>
+          <button type="button" class="btn btn-sm btn-secondary preview-vp" data-vp="768px">Tablet</button>
+          <button type="button" class="btn btn-sm btn-secondary preview-vp" data-vp="390px">Mobile</button>
+          <button type="button" class="btn btn-sm btn-secondary" id="preview-refresh-btn">Refresh</button>
+          <a href="/index.html" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="preview-open-tab">Open Tab</a>
+          <button type="button" class="modal-close-btn" data-close-modal="modal-preview" aria-label="Close Preview">&times;</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <iframe id="live-preview-iframe" title="Live Website Preview" src="about:blank"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="printable-challan-container"></div>
+
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/assets/api.js"></script>
+  <script src="/admin/assets/admin.js"></script>
+</body>
+</html>

@@ -2,49 +2,47 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
-  "rewrites": [
-    {
-      "source": "/admin",
-      "destination": "/admin/index.html"
-    },
-    {
-      "source": "/admin/",
-      "destination": "/admin/index.html"
-    },
-    {
-      "source": "/admin/login",
-      "destination": "/admin/login.html"
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{private/**,server/**,lib/**}"
     }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js?__path=/api/$1" },
+    { "source": "/admin", "destination": "/api/index.js?__path=/admin" },
+    { "source": "/admin/", "destination": "/api/index.js?__path=/admin/" },
+    { "source": "/admin/index.html", "destination": "/api/index.js?__path=/admin/index.html" },
+    { "source": "/admin/assets/(.*)", "destination": "/api/index.js?__path=/admin/assets/$1" },
+    { "source": "/admin/login", "destination": "/admin/login.html" },
+    { "source": "/uploads/(.*)", "destination": "/api/index.js?__path=/uploads/$1" },
+    { "source": "/private/(.*)", "destination": "/api/index.js?__path=/private/$1" },
+    { "source": "/data/(.*)", "destination": "/api/index.js?__path=/data/$1" },
+    { "source": "/server/(.*)", "destination": "/api/index.js?__path=/server/$1" },
+    { "source": "/scripts/(.*)", "destination": "/api/index.js?__path=/scripts/$1" },
+    { "source": "/lib/(.*)", "destination": "/api/index.js?__path=/lib/$1" },
+    { "source": "/.env(.*)", "destination": "/api/index.js?__path=/.env$1" }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "SAMEORIGIN"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+      ]
+    },
+    {
+      "source": "/admin(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate, private" },
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
       ]
     },
     {
       "source": "/(assets|css|js)/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]
     }
   ]

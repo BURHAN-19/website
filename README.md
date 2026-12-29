@@ -53,43 +53,75 @@ AOK.website/
 
 ---
 
-## 🔐 School Admin Dashboard
+## 🔐 Hardened School Admin CMS
 
-The website includes a complete, professional, and fully responsive **Admin Dashboard Suite** located at `/admin/` (or `admin/login.html`).
+The admin portal is strictly protected behind **server-side authentication** at `/admin` (login at `/admin/login`). **There are no default, demo, or hardcoded passwords.**
 
-### Demo Login Accounts:
-| Role | Username | Password | User Profile |
-| :--- | :--- | :--- | :--- |
-| **Principal & Super Admin** | `admin` | `admin123` | Shahzad Ali Shah Jaffri (MBA Finance) |
-| **Accounts & Fee Incharge** | `accounts` | `accounts123` | Syed Ali Asghar (B.Com / PIPFA) |
-| **Academic Coordinator** | `coordinator` | `academic123` | Sir Usman Ali (Secondary Arts Lead) |
+### Security Architecture
+- **Zero Public Access:** Privileged dashboard files live outside the public directory in `private/admin/` and are served only after server-side session verification. All `/api/admin/*` endpoints require a valid session cookie (`401 Unauthorized` otherwise).
+- **Hashed Passwords:** PBKDF2-SHA256 (`210,000` iterations, unique 16-byte random salt per user, constant-time comparison).
+- **Session Cookies:** HMAC-SHA256 signed session tokens stored as SHA-256 hashes server-side; cookies use `HttpOnly`, `SameSite=Strict`, and `Secure` (on HTTPS / production).
+- **CSRF Protection:** Pre-login double-submit cookie + per-session `X-CSRF-Token` synchronizer header verified on every mutating request (`POST`/`PUT`/`PATCH`/`DELETE`), plus `Origin`/`Referer` verification.
+- **Rate Limiting:** Per-IP and per-username sliding-window lockout (`429 Too Many Requests` + `Retry-After`) on login, plus rate limiting on public inquiries.
+- **Input Validation & XSS Sanitization:** Server-side schema/type/length/enum/URL validation, HTML tag stripping, strict escaping, magic-byte image validation (JPEG/PNG/GIF/WebP only — SVG blocked), and strict `Content-Security-Policy` (`script-src 'self'`).
+- **Logout & Password Change:** Logout deletes the server session and expires the cookie. Password change verifies the current password, enforces strong password rules, rotates the current session, and invalidates all other sessions.
+- **Secrets in `.env`:** All runtime secrets live in `.env` (gitignored). See `.env.example`.
 
-### Core Modules:
-1. **Dashboard KPI Overview**: Real-time stats on enrolled students, monthly fee recovery %, pending admission inquiries, and faculty count. Includes dynamic SVG charts for academic wing distributions.
-2. **Admissions & Inquiries CRM**: Synchronized directly with the website's contact form. Features one-click WhatsApp parent messaging, phone calling, status pipeline (New -> Contacted -> Interview -> Admitted), and one-click student enrollment.
-3. **Student Directory**: Student registry with roll numbers (`AOK-2026-001`...), class filters, search, fee status, and instant **Printable Student ID Card** with school crest and emergency details.
-4. **Fee Management & Pakistani 3-Copy Bank Challan Generator**: Complete fee tracking, cash/bank receipt generation, and **standard 3-copy bank voucher printing** (Bank Copy, School Copy, Student Copy) formatted for standard Pakistani school banking guidelines.
-5. **Academic Wings & Classes**: Classes from Playgroup to 10th Arts with student capacity meters and teacher assignments.
-6. **Faculty & Staff Directory**: Teacher records, qualifications, contact details, and department allocations.
-7. **School Notice Board**: Publish notices with categories, audience targets, and priority tags.
-8. **Media Gallery Manager**: Manage showcase photography for annual ceremonies and educational study trips.
-9. **Backup, Restore & Audit Trail**: Download complete database backup as JSON, restore backups, or reset to factory demo state. Includes a live administrative audit log.
+### First-Time Setup (Create the First Admin Account)
+
+1. Copy `.env.example` to `.env` and set a strong random `SESSION_SECRET` (at least 32 characters).
+2. Create your first admin account (prompts for username, email, name, and masked password):
+   - **Windows PowerShell:**
+     ```powershell
+     .\scripts\create-admin.ps1
+     ```
+   - **Node.js (Linux/macOS/Windows):**
+     ```bash
+     npm run create-admin
+     ```
+3. Start the secure server:
+   - **Windows PowerShell:**
+     ```powershell
+     powershell -ExecutionPolicy Bypass -File .\serve.ps1
+     ```
+   - **Node.js:**
+     ```bash
+     npm start
+     ```
+4. Sign in at `http://localhost:3000/admin/login`.
+
+> **Deployment Note (Vercel / Serverless):** This repository includes `vercel.json` and `api/index.js` for Node.js serverless deployment. Because serverless filesystems are ephemeral, deploy on a persistent Node.js host/volume (running `node server.js`) or swap `lib/store.js` and upload storage to persistent Vercel KV/Postgres + Vercel Blob for multi-instance production persistence.
+
+### Core Modules
+1. **Dashboard Overview:** Live KPI stat cards (Announcements, Events, Gallery Items, Inquiries) plus Student, Faculty, and Fee Recovery summary.
+2. **Banners & Website CMS:** Edit homepage hero banner (with drag-and-drop background image upload), top announcement strip (Draft/Published), contact info, principal message, tuition fees, and vision/mission.
+3. **Announcements & Notice Board:** Full Create, Edit, Delete, Draft/Published toggle, optional banner image upload.
+4. **Events Calendar:** Full Create, Edit, Delete, Draft/Published toggle, date/time/location, drag-and-drop cover photo upload.
+5. **Photo Gallery Manager:** Full Create, Edit, Delete, Draft/Published toggle, drag-and-drop image upload with live preview.
+6. **Faculty & Staff Directory:** Full Create, Edit, Delete, Draft/Published visibility toggle, optional portrait upload.
+7. **Live Site Preview:** Embedded responsive preview drawer (Desktop, Tablet, Mobile) for all public pages.
+8. **Admissions Inquiries CRM:** Captures submissions from the public inquiry form via `POST /api/public/inquiries` (validated & rate-limited).
+9. **Students, Fees & Security Audit Log:** Student registry, fee tracking, JSON backup/restore, password-change flow, and server-verified security audit trail.
 
 ---
 
 ## 🚀 How to Run Locally
 
-Because this is a zero-dependency static site, you can preview it instantly:
+Always use the **hardened server** (never a plain static file server like `python -m http.server`, which bypasses auth guards):
 
-### Option A: Python Built-in Server
-Open PowerShell in this folder and run:
+### Option A: Windows PowerShell (Zero Installs)
 ```powershell
-python -m http.server 3000
+powershell -ExecutionPolicy Bypass -File .\serve.ps1
 ```
-Then visit `http://localhost:3000` in your web browser.
 
-### Option B: VS Code Live Server
-Right-click on `index.html` and choose **"Open with Live Server"**.
+### Option B: Node.js (>= 18)
+```bash
+npm start
+```
+
+Then visit:
+- Public Website: `http://localhost:3000/`
+- Admin Sign In: `http://localhost:3000/admin/login`
 
 ---
 
