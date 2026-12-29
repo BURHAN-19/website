@@ -12,7 +12,6 @@ function getApp() {
 }
 
 module.exports = async (req, res) => {
-  // Restore original requested path if forwarded by vercel.json rewrite query param
   const parsed = new URL(req.url || '/', 'http://localhost');
   const originalPath = parsed.searchParams.get('__path');
   if (originalPath) {
